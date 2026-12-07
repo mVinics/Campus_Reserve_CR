@@ -1,0 +1,105 @@
+<div *ngIf="carregando()" class="card">
+  Carregando...
+</div>
+
+<div *ngIf="erro()" class="error-message">
+  {{ erro() }}
+</div>
+
+<div *ngIf="sucesso()" class="success-message">
+  {{ sucesso() }}
+</div>
+
+<div *ngIf="sala() as salaAtual">
+
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="voltar()"
+  >
+    Voltar
+  </button>
+
+  <div class="card" style="margin-top: 20px;">
+
+    <h1>Nova reserva</h1>
+
+    <h2>{{ salaAtual.nome }}</h2>
+
+    <p>
+      <strong>Capacidade:</strong>
+      {{ salaAtual.capacidade }} pessoas
+    </p>
+
+    <form (ngSubmit)="cadastrar()">
+
+      <div>
+        <label for="inicio">
+          Início
+        </label>
+
+        <input
+          id="inicio"
+          type="datetime-local"
+          name="inicio"
+          [(ngModel)]="inicio"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="fim">
+          Fim
+        </label>
+
+        <input
+          id="fim"
+          type="datetime-local"
+          name="fim"
+          [(ngModel)]="fim"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="quantidade">
+          Quantidade de participantes
+        </label>
+
+        <input
+          id="quantidade"
+          type="number"
+          name="quantidade"
+          [(ngModel)]="quantidadeParticipantes"
+          min="1"
+          [max]="salaAtual.capacidade"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="justificativa">
+          Justificativa
+        </label>
+
+        <textarea
+          id="justificativa"
+          name="justificativa"
+          [(ngModel)]="justificativa"
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="salvando()"
+      >
+        {{ salvando() ? 'Reservando...' : 'Confirmar reserva' }}
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

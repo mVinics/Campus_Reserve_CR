@@ -1,0 +1,199 @@
+<h1>Administração de recursos</h1>
+
+<div *ngIf="erro()" class="error-message">
+  {{ erro() }}
+</div>
+
+<div class="card">
+
+  <h2>Cadastrar recurso</h2>
+
+  <form (ngSubmit)="cadastrar()">
+
+    <div>
+      <label for="nome">Nome</label>
+
+      <input
+        id="nome"
+        type="text"
+        name="nome"
+        [(ngModel)]="nome"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="descricao">Descrição</label>
+
+      <textarea
+        id="descricao"
+        name="descricao"
+        [(ngModel)]="descricao"
+      ></textarea>
+    </div>
+
+    <div>
+      <label for="quantidade">Quantidade</label>
+
+      <input
+        id="quantidade"
+        type="number"
+        name="quantidade"
+        [(ngModel)]="quantidade"
+        min="1"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="sala">Sala</label>
+
+      <select
+        id="sala"
+        name="sala"
+        [(ngModel)]="salaId"
+        required
+      >
+        <option [ngValue]="null">
+          Selecione
+        </option>
+
+        <option
+          *ngFor="let sala of salas()"
+          [ngValue]="sala.id"
+        >
+          {{ sala.nome }}
+        </option>
+
+      </select>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+    >
+      Cadastrar recurso
+    </button>
+
+  </form>
+
+</div>
+
+<h2>Recursos cadastrados</h2>
+
+<div *ngIf="carregando()" class="card">
+  Carregando...
+</div>
+
+<div
+  *ngFor="let recurso of recursos()"
+  class="card"
+>
+
+  <div *ngIf="editandoId() !== recurso.id">
+
+    <h3>
+      {{ recurso.nome }}
+    </h3>
+
+    <p *ngIf="recurso.descricao">
+      {{ recurso.descricao }}
+    </p>
+
+    <p>
+      <strong>Quantidade:</strong>
+      {{ recurso.quantidade }}
+    </p>
+
+    <p>
+      <strong>Sala:</strong>
+      {{ recurso.salaNome }}
+    </p>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="iniciarEdicao(recurso)"
+    >
+      Editar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-danger"
+      style="margin-left: 8px;"
+      (click)="excluir(recurso)"
+    >
+      Excluir
+    </button>
+
+  </div>
+
+  <div *ngIf="editandoId() === recurso.id">
+
+    <h3>
+      Editando {{ recurso.nome }}
+    </h3>
+
+    <div>
+      <label>Nome</label>
+
+      <input
+        type="text"
+        [(ngModel)]="nomeEdicao"
+      >
+    </div>
+
+    <div>
+      <label>Descrição</label>
+
+      <textarea
+        [(ngModel)]="descricaoEdicao"
+      ></textarea>
+    </div>
+
+    <div>
+      <label>Quantidade</label>
+
+      <input
+        type="number"
+        [(ngModel)]="quantidadeEdicao"
+        min="1"
+      >
+    </div>
+
+    <div>
+      <label>Sala</label>
+
+      <select [(ngModel)]="salaIdEdicao">
+
+        <option
+          *ngFor="let sala of salas()"
+          [ngValue]="sala.id"
+        >
+          {{ sala.nome }}
+        </option>
+
+      </select>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-success"
+      (click)="salvarEdicao(recurso.id)"
+    >
+      Salvar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      style="margin-left: 8px;"
+      (click)="cancelarEdicao()"
+    >
+      Cancelar
+    </button>
+
+  </div>
+
+</div>

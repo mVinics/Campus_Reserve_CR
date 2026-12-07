@@ -1,0 +1,78 @@
+<div *ngIf="carregando()" class="card">
+  Carregando...
+</div>
+
+<div *ngIf="erro()" class="error-message">
+  {{ erro() }}
+</div>
+
+<div *ngIf="sala() as salaAtual">
+
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="voltar()"
+  >
+    Voltar
+  </button>
+
+  <div class="card" style="margin-top: 20px;">
+
+    <h1>{{ salaAtual.nome }}</h1>
+
+    <p *ngIf="salaAtual.descricao">
+      {{ salaAtual.descricao }}
+    </p>
+
+    <p>
+      <strong>Capacidade:</strong>
+      {{ salaAtual.capacidade }} pessoas
+    </p>
+
+    <p>
+      <strong>Tipo:</strong>
+      {{ salaAtual.tipo }}
+    </p>
+
+    <p>
+      <strong>Status:</strong>
+      {{ salaAtual.status }}
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Recursos</h2>
+
+    <p *ngIf="recursos().length === 0">
+      Esta sala não possui recursos cadastrados.
+    </p>
+
+    <ul *ngIf="recursos().length > 0">
+      <li *ngFor="let recurso of recursos()">
+
+        <strong>{{ recurso.nome }}</strong>
+
+        — quantidade:
+        {{ recurso.quantidade }}
+
+        <p *ngIf="recurso.descricao">
+          {{ recurso.descricao }}
+        </p>
+
+      </li>
+    </ul>
+
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-primary"
+    (click)="reservar()"
+    [disabled]="salaAtual.status !== 'DISPONIVEL'"
+  >
+    Reservar esta sala
+  </button>
+
+</div>

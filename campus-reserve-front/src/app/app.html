@@ -1,0 +1,59 @@
+<nav *ngIf="authService.estaAutenticado()" class="navbar">
+
+  <div class="navbar-brand">
+    Campus Reserve
+  </div>
+
+  <div class="navbar-links">
+
+    <a routerLink="/salas">
+      Salas
+    </a>
+
+    <a routerLink="/reservas/minhas">
+      Minhas Reservas
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      routerLink="/admin/reservas"
+    >
+      Reservas
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      routerLink="/admin/salas"
+    >
+      Salas Admin
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      routerLink="/admin/recursos"
+    >
+      Recursos
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      routerLink="/admin/usuarios"
+    >
+      Usuários
+    </a>
+
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="logout()"
+  >
+    Sair
+  </button>
+
+</nav>
+
+<main class="page-container">
+  <router-outlet></router-outlet>
+</main>

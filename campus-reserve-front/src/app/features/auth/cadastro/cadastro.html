@@ -1,0 +1,82 @@
+<div
+  class="card"
+  style="max-width: 420px; margin: 60px auto;"
+>
+
+  <h1>Criar conta</h1>
+
+  <p>
+    Preencha seus dados para acessar o sistema de reservas.
+  </p>
+
+  <div
+    *ngIf="erro()"
+    class="error-message"
+  >
+    {{ erro() }}
+  </div>
+
+  <form (ngSubmit)="cadastrar()">
+
+    <div>
+      <label for="nome">
+        Nome
+      </label>
+
+      <input
+        id="nome"
+        type="text"
+        name="nome"
+        [(ngModel)]="nome"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="email">
+        E-mail
+      </label>
+
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="senha">
+        Senha
+      </label>
+
+      <input
+        id="senha"
+        type="password"
+        name="senha"
+        [(ngModel)]="senha"
+        required
+      >
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      style="width: 100%;"
+      [disabled]="salvando()"
+    >
+      {{ salvando() ? 'Cadastrando...' : 'Criar conta' }}
+    </button>
+
+  </form>
+
+  <p style="margin-top: 16px;">
+    Já possui conta?
+
+    <a routerLink="/login">
+      Entrar
+    </a>
+  </p>
+
+</div>

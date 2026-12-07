@@ -1,0 +1,63 @@
+<div class="card" style="max-width: 420px; margin: 60px auto;">
+
+  <h1>Campus Reserve</h1>
+
+  <p>
+    Entre para acessar o sistema de reservas.
+  </p>
+
+  <form (ngSubmit)="entrar()">
+
+    <div>
+      <label for="email">
+        E-mail
+      </label>
+
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="senha">
+        Senha
+      </label>
+
+      <input
+        id="senha"
+        type="password"
+        name="senha"
+        [(ngModel)]="senha"
+        required
+      >
+    </div>
+
+    <div
+      *ngIf="erro"
+      class="error-message"
+    >
+      {{ erro }}
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      style="width: 100%;"
+    >
+      Entrar
+    </button>
+  </form>
+
+    <p style="margin-top: 16px;">
+      Não possui conta?
+
+      <a routerLink="/cadastro">
+        Cadastre-se
+      </a>
+    </p>
+
+</div>

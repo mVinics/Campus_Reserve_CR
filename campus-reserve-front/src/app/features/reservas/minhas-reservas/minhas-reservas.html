@@ -1,0 +1,86 @@
+<h1>Minhas reservas</h1>
+
+<p>
+  Consulte suas reservas e acompanhe o status de cada solicitação.
+</p>
+
+<button
+  type="button"
+  class="btn btn-secondary"
+  (click)="voltar()"
+>
+  Voltar para salas
+</button>
+
+<div
+  *ngIf="carregando()"
+  class="card"
+  style="margin-top: 20px;"
+>
+  Carregando...
+</div>
+
+<div
+  *ngIf="erro()"
+  class="error-message"
+  style="margin-top: 20px;"
+>
+  {{ erro() }}
+</div>
+
+<div
+  *ngIf="!carregando() && reservas().length === 0"
+  class="card"
+  style="margin-top: 20px;"
+>
+  Você ainda não possui reservas.
+</div>
+
+<div
+  *ngFor="let reserva of reservas()"
+  class="card"
+  style="margin-top: 20px;"
+>
+
+  <h2>
+    {{ reserva.salaNome }}
+  </h2>
+
+  <p>
+    <strong>Status:</strong>
+    {{ reserva.status }}
+  </p>
+
+  <p>
+    <strong>Início:</strong>
+    {{ reserva.inicio | date:'dd/MM/yyyy HH:mm' }}
+  </p>
+
+  <p>
+    <strong>Fim:</strong>
+    {{ reserva.fim | date:'dd/MM/yyyy HH:mm' }}
+  </p>
+
+  <p>
+    <strong>Participantes:</strong>
+    {{ reserva.quantidadeParticipantes }}
+  </p>
+
+  <p *ngIf="reserva.justificativa">
+    <strong>Justificativa:</strong>
+    {{ reserva.justificativa }}
+  </p>
+
+  <button
+    *ngIf="
+      reserva.status === 'PENDENTE' ||
+      reserva.status === 'APROVADA'
+    "
+    type="button"
+    class="btn btn-danger"
+    (click)="cancelar(reserva)"
+  >
+    Cancelar reserva
+  </button>
+
+</div>

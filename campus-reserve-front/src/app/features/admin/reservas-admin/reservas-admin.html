@@ -1,0 +1,84 @@
+<h1>Administração de reservas</h1>
+
+<p>
+  Gerencie as solicitações de reserva realizadas pelos usuários.
+</p>
+
+<div *ngIf="carregando()" class="card">
+  Carregando...
+</div>
+
+<div *ngIf="erro()" class="error-message">
+  {{ erro() }}
+</div>
+
+<div
+  *ngIf="!carregando() && reservas().length === 0"
+  class="card"
+>
+  Nenhuma reserva encontrada.
+</div>
+
+<div
+  *ngFor="let reserva of reservas()"
+  class="card"
+>
+  <h2>{{ reserva.salaNome }}</h2>
+
+  <p>
+    <strong>Usuário:</strong>
+    {{ reserva.usuarioNome }}
+  </p>
+
+  <p>
+    <strong>E-mail:</strong>
+    {{ reserva.usuarioEmail }}
+  </p>
+
+  <p>
+    <strong>Início:</strong>
+    {{ reserva.inicio | date:'dd/MM/yyyy HH:mm' }}
+  </p>
+
+  <p>
+    <strong>Fim:</strong>
+    {{ reserva.fim | date:'dd/MM/yyyy HH:mm' }}
+  </p>
+
+  <p>
+    <strong>Participantes:</strong>
+    {{ reserva.quantidadeParticipantes }}
+  </p>
+
+  <p *ngIf="reserva.justificativa">
+    <strong>Justificativa:</strong>
+    {{ reserva.justificativa }}
+  </p>
+
+  <p>
+    <strong>Status:</strong>
+    {{ reserva.status }}
+  </p>
+
+  <div *ngIf="reserva.status === 'PENDENTE'">
+
+    <button
+      type="button"
+      class="btn btn-success"
+      (click)="aprovar(reserva)"
+    >
+      Aprovar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-danger"
+      (click)="rejeitar(reserva)"
+      style="margin-left: 8px;"
+    >
+      Rejeitar
+    </button>
+
+  </div>
+
+</div>

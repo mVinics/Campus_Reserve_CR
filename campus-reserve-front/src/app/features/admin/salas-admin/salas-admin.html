@@ -1,0 +1,212 @@
+<h1>Administração de salas</h1>
+
+<div *ngIf="erro()" class="error-message">
+  {{ erro() }}
+</div>
+
+<div class="card">
+
+  <h2>Cadastrar nova sala</h2>
+
+  <form (ngSubmit)="cadastrar()">
+
+    <div>
+      <label for="nome">Nome</label>
+
+      <input
+        id="nome"
+        type="text"
+        name="nome"
+        [(ngModel)]="nome"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="descricao">Descrição</label>
+
+      <textarea
+        id="descricao"
+        name="descricao"
+        [(ngModel)]="descricao"
+      ></textarea>
+    </div>
+
+    <div>
+      <label for="capacidade">Capacidade</label>
+
+      <input
+        id="capacidade"
+        type="number"
+        name="capacidade"
+        [(ngModel)]="capacidade"
+        min="1"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="tipo">Tipo</label>
+
+      <select
+        id="tipo"
+        name="tipo"
+        [(ngModel)]="tipo"
+      >
+        <option value="SALA">Sala</option>
+        <option value="LABORATORIO">Laboratório</option>
+        <option value="AUDITORIO">Auditório</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="status">Status</label>
+
+      <select
+        id="status"
+        name="status"
+        [(ngModel)]="status"
+      >
+        <option value="DISPONIVEL">Disponível</option>
+        <option value="INDISPONIVEL">Indisponível</option>
+        <option value="MANUTENCAO">Manutenção</option>
+      </select>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+    >
+      Cadastrar sala
+    </button>
+
+  </form>
+
+</div>
+
+<h2>Salas cadastradas</h2>
+
+<div *ngIf="carregando()" class="card">
+  Carregando...
+</div>
+
+<div
+  *ngFor="let sala of salas()"
+  class="card"
+>
+
+  <div *ngIf="editandoId() !== sala.id">
+
+    <h3>{{ sala.nome }}</h3>
+
+    <p *ngIf="sala.descricao">
+      {{ sala.descricao }}
+    </p>
+
+    <p>
+      <strong>Capacidade:</strong>
+      {{ sala.capacidade }}
+    </p>
+
+    <p>
+      <strong>Tipo:</strong>
+      {{ sala.tipo }}
+    </p>
+
+    <p>
+      <strong>Status:</strong>
+      {{ sala.status }}
+    </p>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="iniciarEdicao(sala)"
+    >
+      Editar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-danger"
+      style="margin-left: 8px;"
+      (click)="excluir(sala)"
+    >
+      Excluir
+    </button>
+
+  </div>
+
+  <div *ngIf="editandoId() === sala.id">
+
+    <h3>
+      Editando {{ sala.nome }}
+    </h3>
+
+    <div>
+      <label>Nome</label>
+
+      <input
+        type="text"
+        [(ngModel)]="nomeEdicao"
+      >
+    </div>
+
+    <div>
+      <label>Descrição</label>
+
+      <textarea
+        [(ngModel)]="descricaoEdicao"
+      ></textarea>
+    </div>
+
+    <div>
+      <label>Capacidade</label>
+
+      <input
+        type="number"
+        [(ngModel)]="capacidadeEdicao"
+        min="1"
+      >
+    </div>
+
+    <div>
+      <label>Tipo</label>
+
+      <select [(ngModel)]="tipoEdicao">
+        <option value="SALA">Sala</option>
+        <option value="LABORATORIO">Laboratório</option>
+        <option value="AUDITORIO">Auditório</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Status</label>
+
+      <select [(ngModel)]="statusEdicao">
+        <option value="DISPONIVEL">Disponível</option>
+        <option value="INDISPONIVEL">Indisponível</option>
+        <option value="MANUTENCAO">Manutenção</option>
+      </select>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-success"
+      (click)="salvarEdicao(sala.id)"
+    >
+      Salvar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      style="margin-left: 8px;"
+      (click)="cancelarEdicao()"
+    >
+      Cancelar
+    </button>
+
+  </div>
+
+</div>

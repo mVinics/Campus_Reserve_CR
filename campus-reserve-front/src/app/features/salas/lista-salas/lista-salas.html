@@ -1,0 +1,64 @@
+<h1>Salas disponíveis</h1>
+
+<p>
+  Consulte as salas e laboratórios disponíveis para reserva.
+</p>
+
+<div
+  *ngIf="carregando()"
+  class="card"
+>
+  Carregando...
+</div>
+
+<div
+  *ngIf="erro()"
+  class="error-message"
+>
+  {{ erro() }}
+</div>
+
+<div
+  *ngIf="!carregando() && salas().length === 0"
+  class="card"
+>
+  Nenhuma sala encontrada.
+</div>
+
+<div
+  *ngFor="let sala of salas()"
+  class="card"
+>
+
+  <h2>
+    {{ sala.nome }}
+  </h2>
+
+  <p *ngIf="sala.descricao">
+    {{ sala.descricao }}
+  </p>
+
+  <p>
+    <strong>Capacidade:</strong>
+    {{ sala.capacidade }} pessoas
+  </p>
+
+  <p>
+    <strong>Tipo:</strong>
+    {{ sala.tipo }}
+  </p>
+
+  <p>
+    <strong>Status:</strong>
+    {{ sala.status }}
+  </p>
+
+  <a
+    [routerLink]="['/salas', sala.id]"
+    class="btn btn-primary"
+    style="display: inline-block; text-decoration: none;"
+  >
+    Ver detalhes
+  </a>
+
+</div>

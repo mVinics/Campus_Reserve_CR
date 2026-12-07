@@ -1,0 +1,53 @@
+<h1>Administração de usuários</h1>
+
+<p>
+  Consulte os usuários cadastrados no sistema.
+</p>
+
+<div *ngIf="carregando()" class="card">
+  Carregando...
+</div>
+
+<div *ngIf="erro()" class="error-message">
+  {{ erro() }}
+</div>
+
+<div
+  *ngIf="!carregando() && usuarios().length === 0"
+  class="card"
+>
+  Nenhum usuário encontrado.
+</div>
+
+<div
+  *ngFor="let usuario of usuarios()"
+  class="card"
+>
+  <h2>
+    {{ usuario.nome }}
+  </h2>
+
+  <p>
+    <strong>E-mail:</strong>
+    {{ usuario.email }}
+  </p>
+
+  <p>
+    <strong>Perfil:</strong>
+    {{ usuario.perfil }}
+  </p>
+
+  <p>
+    <strong>Ativo:</strong>
+    {{ usuario.ativo ? 'Sim' : 'Não' }}
+  </p>
+
+  <button
+    type="button"
+    class="btn btn-danger"
+    (click)="excluir(usuario)"
+  >
+    Excluir usuário
+  </button>
+
+</div>
